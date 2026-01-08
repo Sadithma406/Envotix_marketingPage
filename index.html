@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Envotix Smart Waste Management</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet"/>
+
+<script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            primary: "#65b32e",
+            "background-light": "#ffffff",
+            "background-dark": "#121212",
+            "surface-light": "#f8f9fa",
+            "surface-dark": "#1e1e1e",
+            "text-light": "#495057",
+            "text-dark": "#e0e0e0",
+            "heading-light": "#212529",
+            "heading-dark": "#ffffff",
+            "dark-green": "#1e3932",
+          },
+          fontFamily: {
+            display: ["Poppins", "sans-serif"],
+          },
+          borderRadius: {
+            DEFAULT: "0.5rem",
+          },
+        },
+      },
+    };
+
+    const descriptions = {
+      1: {
+        title: "Smart Waste Segregation",
+        text: "Users dispose of waste into the Envotix smart bin, where sensors and a machine-learning model automatically identify and segregate items into the correct compartments.",
+      },
+      2: {
+        title: "Real-Time Fill Level Monitoring",
+        text: "Each compartment’s fill level is continuously tracked, and users can view these levels through the mobile app to know when the bin needs emptying.",
+      },
+      3: {
+        title: "Lane Bin Disposal & Municipal Updates",
+        text: "When a compartment becomes full, the user transfers the waste to the nearby Lane Bin. The Lane Bin updates its fill level in real time to the Municipal Council web portal.",
+      },
+      4: {
+        title: "QR-Based Reward System",
+        text: "Before dumping waste into the Lane Bin, the user scans their unique QR code. Coins are automatically added to their account, which can later be redeemed at partnered stores.",
+      }
+    };
+
+    document.addEventListener('DOMContentLoaded', function() {
+      const buttons = document.querySelectorAll(".step-btn");
+      const contentArea = document.getElementById("step-content");
+
+      if (buttons.length > 0) {
+        buttons[0].classList.remove("bg-gray-200", "text-gray-500", "hover:bg-gray-300");
+        buttons[0].classList.add("active-step", "bg-[#102215]", "text-white");
+
+        const step = buttons[0].dataset.step;
+        contentArea.innerHTML = `
+          <h3 class="text-2xl md:text-3xl font-bold text-[#111813] dark:text-white">${descriptions[step].title}</h3>
+          <p class="text-gray-600 dark:text-gray-300">${descriptions[step].text}</p>
+        `;
+      }
+
+      buttons.forEach(btn => {
+        btn.addEventListener("click", () => {
+          const step = btn.dataset.step;
+          buttons.forEach(b => b.classList.remove("active-step", "bg-[#102215]", "text-white"));
+          buttons.forEach(b => b.classList.add("bg-gray-200", "text-gray-500", "hover:bg-gray-300"));
+          btn.classList.remove("bg-gray-200", "text-gray-500", "hover:bg-gray-300");
+          btn.classList.add("active-step", "bg-[#102215]", "text-white");
+          contentArea.innerHTML = `
+            <h3 class="text-2xl md:text-3xl font-bold text-[#111813] dark:text-white">${descriptions[step].title}</h3>
+            <p class="text-gray-600 dark:text-gray-300">${descriptions[step].text}</p>
+          `;
+        });
+      });
+
+      const animatedElements = document.querySelectorAll('.animated-element, .feature-card-wrapper, .reward-zoom-in');
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('in-view');
+          } else {
+            entry.target.classList.remove('in-view');
+          }
+        });
+      }, { threshold: 0.1 });
+      animatedElements.forEach(element => observer.observe(element));
+    });
+
+    function displayCurrentDateTime() {
+        const dateElement = document.getElementById('current-date');
+        const timeElement = document.getElementById('current-time');
+        if (dateElement && timeElement) {
+            const now = new Date();
+            const dateOptions = { month: 'short', day: 'numeric', year: 'numeric' };
+            dateElement.textContent = now.toLocaleDateString(undefined, dateOptions);
+            const timeOptions = { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' };
+            timeElement.textContent = now.toLocaleTimeString(undefined, timeOptions);
+        }
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+        displayCurrentDateTime();
+        setInterval(displayCurrentDateTime, 60000); 
+    });
+</script>
+<script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+<script>emailjs.init("YOUR_PUBLIC_KEY");</script>
+<script>
+document.getElementById("sendBtn")?.addEventListener("click", function () {
+    emailjs.send("service_id", "template_id", {
+        appointment_date: document.getElementById("date").value,
+        appointment_time: document.getElementById("time").value,
+        name: document.getElementById("name").value,
+        email: document.getElementById("email").value,
+        phone: document.getElementById("phone").value,
+        message: document.getElementById("message").value
+    }).then(
+        function () { alert("Appointment request sent successfully!"); },
+        function (error) { alert("Failed to send appointment."); }
+    );
+});
+</script>
+
+<style>
+.material-icons { font-feature-settings: 'liga'; }
+.service-card .overlay { transition: opacity 0.3s ease-in-out, transform 0.3s ease-in-out; }
+.marquee-container { overflow-x: hidden; }
+.marquee-content {
+    display: flex;
+    white-space: nowrap; 
+    animation: marquee 20s linear infinite;
+    width: fit-content;
+}
+@keyframes marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-33.333%); }
+}
+</style>
+</head>
+<body class="w-full bg-background-light dark:bg-background-dark font-display text-text-light dark:text-text-dark overflow-x-hidden">
+<div class="min-h-screen">
+<div class="bg-dark-green text-white text-[10px] md:text-sm">
+<div class="w-full px-4 py-2 flex justify-between items-center">
+<div class="flex items-center space-x-2 md:space-x-6">
+    <div class="flex items-center space-x-1 md:space-x-2">
+        <span class="material-icons text-xs md:text-base">calendar_today</span>
+        <span id="current-date"></span> 
+    </div>
+    <div class="flex items-center space-x-1 md:space-x-2">
+        <span class="material-icons text-xs md:text-base">schedule</span>
+        <span id="current-time"></span> 
+    </div>
+    <div class="hidden sm:flex items-center space-x-1 md:space-x-2">
+        <span class="material-icons text-xs md:text-base">email</span>
+        <a class="hover:text-primary transition-colors" href="mailto:info.envotix@gmail.com">info.envotix@gmail.com</a>
+    </div>
+</div>
+<div class="flex items-center space-x-3">
+<a class="hover:text-primary transition-colors" href="https://www.facebook.com/share/17WUTowryV/">
+<svg aria-hidden="true" class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path clip-rule="evenodd" d="M12 2C6.477 2 2 6.477 2 12c0 4.991 3.449 9.129 8.01 9.877V14.89h-2.399v-2.89h2.399v-2.187c0-2.365 1.417-3.668 3.56-3.668 1.026 0 2.115.183 2.115.183v2.53h-1.25c-1.165 0-1.52.716-1.52 1.47v1.753h2.82l-.45 2.89h-2.37v7.008c4.56-1.02 8.01-4.887 8.01-9.877C22 6.477 17.523 2 12 2Z" fill-rule="evenodd"></path></svg>
+</a>
+<a class="hover:text-primary transition-colors" href="https://www.instagram.com/envo_tix?igsh=Zng4eTBreWt2bXk4">
+<svg aria-hidden="true" class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path clip-rule="evenodd" d="M12 2c2.717 0 3.056.01 4.122.06 1.065.05 1.79.217 2.428.465.66.254 1.216.598 1.772 1.153a4.908 4.908 0 0 1 1.153 1.772c.247.637.415 1.363.465 2.428.047 1.066.06 1.405.06 4.122 0 2.717-.01 3.056-.06 4.122-.05 1.065-.218 1.79-.465 2.428a4.883 4.883 0 0 1-1.153 1.772 4.915 4.915 0 0 1-1.772 1.153c-.637.247-1.363.415-2.428.465-1.066.047-1.405.06-4.122.06-2.717 0-3.056-.01-4.122-.06-1.065-.05-1.79-.218-2.428-.465a4.89 4.89 0 0 1-1.772-1.153 4.904 4.904 0 0 1-1.153-1.772c-.248-.637-.415-1.363-.465-2.428C2.013 15.056 2 14.717 2 12c0-2.717.01-3.056.06-4.122.05-1.066.217-1.79.465-2.428a4.88 4.88 0 0 1 1.153-1.772A4.897 4.897 0 0 1 5.45 2.525c.638-.248 1.362-.415 2.428-.465C8.944 2.013 9.283 2 12 2Zm0 2.16c-2.67 0-2.987.01-4.043.058-1.002.045-1.505.2-1.897.37-.428.18-.74.39-1.065.715-.325.325-.535.637-.715 1.065-.17.392-.325.895-.37 1.897-.048 1.056-.058 1.373-.058 4.043 0 2.67.01 2.987.058 4.043.045 1.002.2 1.505.37 1.897.18.428.39.74.715 1.065.325.325.637.535 1.065.715.392.17.895.325 1.897.37 1.056.048 1.373.058 4.043.058 2.67 0 2.987-.01 4.043-.058 1.002-.045 1.505-.2 1.897-.37.428-.18.74-.39 1.065-.715.325-.325-.535-.637-.715 1.065.17-.392.325-.895.37-1.897.048-1.056.058-1.373-.058-4.043 0-2.67-.01-2.987-.058-4.043-.045-1.002-.2-1.505-.37-1.897-.18-.428-.39-.74-.715-1.065-.325-.325-.637-.535-1.065-.715-.392-.17-.895-.325-1.897-.37C14.987 4.17 14.67 4.16 12 4.16ZM12 8.882a3.118 3.118 0 1 0 0 6.236 3.118 3.118 0 0 0 0-6.236Zm0 8.397a5.28 5.28 0 1 1 0-10.559 5.28 5.28 0 0 1 0 10.56Zm6.406-11.845a1.248 1.248 0 1 0 0-2.495 1.248 1.248 0 0 0 0 2.495Z" fill-rule="evenodd"></path></svg>
+</a>
+</div>
+</div>
+</div>
+<header class="bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-sm sticky top-0 z-50 shadow-sm">
+<div class="w-full px-4 py-4 flex flex-wrap justify-between items-center">
+<a class="flex items-center space-x-2" href="#">
+<img alt="Wastewise recycle logo" class="w-8 h-8 md:w-10 md:h-10" src="logoNoNameBg.png"/>
+<span class="text-xl md:text-2xl font-bold text-heading-light dark:text-heading-dark">ENVOTIX</span>
+</a>
+<nav class="hidden lg:flex items-center space-x-8">
+<a class="text-heading-light dark:text-heading-dark font-medium hover:text-primary transition-colors" href="#">Home</a>
+<a class="text-text-light dark:text-text-dark hover:text-primary transition-colors" href="#feature">Features</a>
+<a class="text-text-light dark:text-text-dark hover:text-primary transition-colors" href="#works">How it works</a>
+<a class="text-text-light dark:text-text-dark hover:text-primary transition-colors" href="#sdg">SDG's</a>
+<a class="text-text-light dark:text-text-dark hover:text-primary transition-colors" href="#team">Our Team</a>
+<a class="text-text-light dark:text-text-dark hover:text-primary transition-colors" href="#contact">Contact</a>
+</nav>
+<div class="lg:hidden">
+    <span class="material-icons text-heading-light dark:text-heading-dark">menu</span>
+</div>
+</div>
+</header>
+<main>
+<section class="w-full relative bg-gray-800 text-white min-h-[60vh] md:min-h-[80vh] flex items-center px-4 md:px-6">
+<div class="absolute inset-0">
+<img alt="Volunteers cleaning up a beach" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCADpLStSmoJ6GiTEo_TL-3f2gAe5NaSZ4IBiptnene-edK7nS34b7xlY65UmbAhdOqCb1A7QHBqwYlMg3nWNXvvEZ-pgThaugJ7XvBcmEzxhTsTBx19J5n7WiNb5hBskDHYhEV530JYq0L5CQ70aiZgovydjI0BpnsTmZKRKU7HFh7MruB-lL4guFzA1l44FvriVkPM3X0hyI3myBtcOxJCvCk7Qw3jdsukqytIKM4b45VJwTPLJzH8fdj6gcCsTj8sasqTLul9XQ"/>
+<div class="absolute inset-0 bg-black opacity-50"></div>
+</div>
+<div class="w-full relative px-4 grid md:grid-cols-2 gap-8 md:gap-15 items-center">
+<div class="md:pr-4" data-aos="fade-right">
+<h1 class="text-2xl md:text-4xl lg:text-6xl font-bold leading-tight">
+ Revolutionizing Waste Management in Sri Lanka
+</h1>
+</div>
+<div class="space-y-4 md:space-y-6 md:px-16" data-aos="fade-left" data-aos-delay="200">
+<p class="text-sm md:text-lg text-gray-200">
+Experience the future of sustainability with IoT-powered smart bins, real-time monitoring, and a rewarding recycling program.
+</p>
+<a class="inline-block bg-transparent border-2 border-white text-white px-6 md:px-8 py-2 md:py-3 rounded-full font-semibold hover:bg-white hover:text-black transition-colors" href="#feature">
+View Project
+ </a>
+</div>
+</div>
+</section>
+<section class="bg-primary text-white">
+<div class="w-full px-4 py-3">
+    <div class="marquee-container">
+        <div class="marquee-content">
+            <div class="flex items-center space-x-2 md:space-x-4 w-48 md:w-64 flex-shrink-0 mr-8">
+                <span class="material-icons text-3xl md:text-5xl opacity-70">compost</span>
+                <h3 class="text-sm md:text-xl font-semibold">Waste Segregation</h3>
+            </div>
+            <div class="flex items-center space-x-2 md:space-x-4 w-48 md:w-64 flex-shrink-0 mr-8">
+                <span class="material-icons text-3xl md:text-5xl opacity-70">visibility</span>
+                <h3 class="text-sm md:text-xl font-semibold">Waste Monitoring</h3>
+            </div>
+            <div class="flex items-center space-x-2 md:space-x-4 w-48 md:w-64 flex-shrink-0 mr-8">
+                <span class="material-icons text-3xl md:text-5xl opacity-70">recycling</span>
+                <h3 class="text-sm md:text-xl font-semibold">Supporting Recycling</h3>
+            </div>
+            <div class="flex items-center space-x-2 md:space-x-4 w-48 md:w-64 flex-shrink-0 mr-8">
+                <span class="material-icons text-3xl md:text-5xl opacity-70">compost</span>
+                <h3 class="text-sm md:text-xl font-semibold">Waste Segregation</h3>
+            </div>
+            <div class="flex items-center space-x-2 md:space-x-4 w-48 md:w-64 flex-shrink-0 mr-8">
+                <span class="material-icons text-3xl md:text-5xl opacity-70">visibility</span>
+                <h3 class="text-sm md:text-xl font-semibold">Waste Monitoring</h3>
+            </div>
+            <div class="flex items-center space-x-2 md:space-x-4 w-48 md:w-64 flex-shrink-0 mr-8">
+                <span class="material-icons text-3xl md:text-5xl opacity-70">recycling</span>
+                <h3 class="text-sm md:text-xl font-semibold">Supporting Recycling</h3>
+            </div>
+        </div>
+    </div>
+</div>
+</section>
+<div id="feature"></div>
+<div class="py-12 md:py-24">
+  <div class="flex flex-col gap-4 text-center px-4">
+    <h1 class="text-[#1E392A] dark:text-white tracking-light text-2xl md:text-4xl font-bold leading-tight max-w-[720px] mx-auto">Smarter Disposal, Cleaner Environment</h1>
+    <p class="text-[#555555] dark:text-gray-400 text-sm md:text-base font-normal leading-normal max-w-[720px] mx-auto">Our intelligent system simplifies recycling and rewards you for making a positive impact. Discover the core features that make Envotix the ultimate waste solution.</p>
+  </div>
+<div class="mt-8 md:mt-16 flex items-center justify-center px-4">
+<div class="grid w-full max-w-7xl grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-0.5">
+  <div class="service-card group relative h-[18rem] md:h-[22rem] overflow-hidden rounded-lg lg:rounded-l-lg lg:rounded-r-none">
+<img alt="Waste sort" class="h-full w-full object-cover" src="sort.jpg"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent"></div>
+<h2 class="absolute bottom-4 left-4 md:bottom-8 md:left-8 text-xl md:text-3xl font-bold text-white">Automatic Segregation</h2>
+<div class="overlay absolute inset-0 flex flex-col items-center justify-center bg-primary p-4 md:p-8 text-center opacity-0 group-hover:opacity-100 transition-opacity">
+<p class="text-sm md:text-lg text-white">Our smart bin automatically sorts your waste into different categories, making recycling effortless and accurate.</p>
+</div>
+</div>
+<div class="service-card group relative h-[18rem] md:h-[22rem] overflow-hidden rounded-lg lg:rounded-none">
+<img alt="Mobile monitor" class="h-full w-full object-cover" src="mobile.jpg"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent"></div>
+<h2 class="absolute bottom-4 left-4 md:bottom-8 md:left-8 text-xl md:text-3xl font-bold text-white">Mobile App Monitoring</h2>
+<div class="overlay absolute inset-0 flex flex-col items-center justify-center bg-primary p-4 md:p-8 text-center opacity-0 group-hover:opacity-100 transition-opacity">
+<p class="text-sm md:text-lg text-white">Track your waste levels, view your environmental impact, and get notifications with our easy-to-use mobile app.</p>
+</div>
+</div>
+<div class="service-card group relative h-[18rem] md:h-[22rem] overflow-hidden rounded-lg lg:rounded-none">
+<img alt="Coins reward" class="h-full w-full object-cover" src="coins.jpg"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent"></div>
+<h2 class="absolute bottom-4 left-4 md:bottom-8 md:left-8 text-xl md:text-3xl font-bold text-white">Reward System</h2>
+<div class="overlay absolute inset-0 flex flex-col items-center justify-center bg-primary p-4 md:p-8 text-center opacity-0 group-hover:opacity-100 transition-opacity">
+<p class="text-sm md:text-lg text-white">Earn redeemable coins by scanning the QR code for every piece of waste you correctly dispose of. Spend them at our partnered stores.</p>
+</div>
+</div>
+<div class="service-card group relative h-[18rem] md:h-[22rem] overflow-hidden rounded-lg lg:rounded-r-lg lg:rounded-l-none">
+<img alt="Municipal dashboard" class="h-full w-full object-cover" src="map.png"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent"></div>
+<h2 class="absolute bottom-4 left-4 md:bottom-8 md:left-8 text-xl md:text-3xl font-bold text-white">Officer Track Level</h2>
+<div class="overlay absolute inset-0 flex flex-col items-center justify-center bg-primary p-4 md:p-8 text-center opacity-0 group-hover:opacity-100 transition-opacity">
+<p class="text-sm md:text-lg text-white">Municipal officers can monitor real-time bin fill levels through the Envotix dashboard, enabling faster decision-making.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+
+<section class="py-12 md:py-20 bg-surface-light dark:bg-surface-dark px-4 md:px-6" id="works">
+<div class="w-full max-w-7xl mx-auto">
+<div class="grid lg:grid-cols-2 gap-8 md:gap-12 items-center">
+    <div class="space-y-4 text-center md:text-left" data-aos="fade-right">
+        <h1 class="text-primary font-bold text-2xl md:text-3xl">How It Works</h1> 
+        <h2 class="text-2xl md:text-4xl font-bold text-heading-light dark:text-heading-dark">A Simple 4-Step Process</h2>
+        <p class="text-text-light dark:text-text-dark text-sm md:text-base">Our system connects household recycling with municipal efficiency through smart IoT technology and a rewarding user experience.</p>
+       <img class="w-48 h-48 md:w-80 md:h-80 mx-auto object-contain mt-8" src="bin.jpg" alt="Envotix Bin">
+    </div>
+    
+    <div class="flex flex-col space-y-6 md:px-10 lg:px-20">
+        <div class="relative flex items-center w-full px-2">
+            <div class="absolute top-1/2 left-0 w-full h-0.5 bg-gray-300 dark:bg-gray-700 -translate-y-1/2"></div>
+            <div class="relative flex justify-between w-full">
+                <button class="step-btn w-8 h-8 md:w-10 md:h-10 flex items-center justify-center rounded-full text-xs md:text-sm font-medium transition-colors bg-[#102215] text-white" data-step="1">1</button>
+                <button class="step-btn w-8 h-8 md:w-10 md:h-10 flex items-center justify-center rounded-full text-xs md:text-sm font-medium transition-colors bg-gray-200 text-gray-500" data-step="2">2</button>
+                <button class="step-btn w-8 h-8 md:w-10 md:h-10 flex items-center justify-center rounded-full text-xs md:text-sm font-medium transition-colors bg-gray-200 text-gray-500" data-step="3">3</button>
+                <button class="step-btn w-8 h-8 md:w-10 md:h-10 flex items-center justify-center rounded-full text-xs md:text-sm font-medium transition-colors bg-gray-200 text-gray-500" data-step="4">4</button>
+            </div>
+        </div>
+        <div id="step-content" class="min-h-[150px] flex flex-col gap-4 p-4 md:p-6 rounded-lg bg-background-light/80 dark:bg-background-dark/80 border border-[#dbe6de]/80 dark:border-gray-700/80">
+            </div>
+    </div>
+</div>
+</div>
+</section>
+
+
+<section id="sdg" class="py-12 md:py-20 bg-background-light dark:bg-background-dark">
+<div class="w-full px-4 max-w-7xl mx-auto">
+<div class="grid lg:grid-cols-2 gap-8 md:gap-12 items-center">
+<div data-aos="fade-right" class="text-center md:text-left">
+<p class="text-primary font-semibold text-2xl md:text-3xl">Our Mission</p>
+<h2 class="text-2xl md:text-4xl font-bold text-heading-light dark:text-heading-dark mt-2">Contributing to a Sustainable Future </h2>
+</div>
+<div class="relative">
+<div class="space-y-6 relative z-10">
+    <div class="flex items-start space-x-3" data-aos="fade-left" data-aos-delay="100">
+        <span class="w-20 h-10 rounded-md overflow-hidden flex items-center justify-center bg-primary"> 
+            <img src="goal3.png" alt="Good Health & Well-being" class="w-full h-full object-cover">
+        </span>
+        <span class="text-text-light dark:text-text-dark"><b>Goal 3: Good Health & Well-being</b>
+        Proper waste segregation reduces pollution and the spread of diseases, leading to healthier communities.</span>
+        </div>
+    <br>
+    <div class="flex items-start space-x-3" data-aos="fade-left" data-aos-delay="200">
+        <span class="w-20 h-10 rounded-md overflow-hidden flex items-center justify-center bg-primary"> 
+            <img src="goal6.png" alt="Good Health & Well-being" class="w-full h-full object-cover">
+        </span>
+        <span class="text-text-light dark:text-text-dark"><b>Goal 6: Clean Water & Sanitation</b>
+        By preventing improper waste disposal, we help protect local water sources from contamination.</span>
+        </div>
+    <br>
+    <div class="flex items-start space-x-3" data-aos="fade-left" data-aos-delay="300">
+        <span class="w-20 h-10 rounded-md overflow-hidden flex items-center justify-center bg-primary"> 
+            <img src="goal9.png" alt="Good Health & Well-being" class="w-full h-full object-cover">
+        </span>
+        <span class="text-text-light dark:text-text-dark"><b>Goal 9: Industry, Innovation & Infrastructure</b>
+        Our IoT-based system represents a leap in smart infrastructure for sustainable waste management.</span>
+        </div>
+    <br>
+    <div class="flex items-start space-x-3" data-aos="fade-left" data-aos-delay="400">
+        <span class="w-20 h-10 rounded-md overflow-hidden flex items-center justify-center bg-primary"> 
+            <img src="goal11.png" alt="Good Health & Well-being" class="w-full h-full object-cover">
+        </span>
+        <span class="text-text-light dark:text-text-dark"><b>Goal 11: Sustainable Cities & Communities</b>
+        We empower cities with data-driven tools to create cleaner, more efficient, and sustainable urban environments</span>
+        </div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="bg-dark-green text-white py-12 md:py-20 px-4 md:px-6">
+<div class="w-full max-w-7xl mx-auto">
+<div class="grid grid-cols-2 lg:grid-cols-4 gap-8 text-center">
+<div data-aos="fade-up" data-aos-delay="0">
+<p class="text-3xl md:text-5xl font-bold text-primary">10+</p>
+<p class="text-xs md:text-sm mt-2 text-gray-300 uppercase tracking-wider">IoT Devices</p>
+</div>
+<div data-aos="fade-up" data-aos-delay="150">
+<p class="text-3xl md:text-5xl font-bold text-primary">300+</p>
+<p class="text-xs md:text-sm mt-2 text-gray-300 uppercase tracking-wider">Research Hours</p>
+</div>
+<div data-aos="fade-up" data-aos-delay="300">
+<p class="text-3xl md:text-5xl font-bold text-primary">4+</p>
+<p class="text-xs md:text-sm mt-2 text-gray-300 uppercase tracking-wider">SDG Targeted</p>
+</div>
+<div data-aos="fade-up" data-aos-delay="450">
+<p class="text-3xl md:text-5xl font-bold text-primary">30%</p>
+<p class="text-xs md:text-sm mt-2 text-gray-300 uppercase tracking-wider">Recycling Increase</p>
+</div>
+</div>
+</div>
+</section>
+<section class="relative bg-gray-200">
+<div class="absolute inset-0">
+<img alt="Background" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA_zUKP2A5hJkKFSi-mSayRZiuBDEP4mq7S-pgeryP_U6ohi9cn4fFj38F9PG9ZM1_8wMT3Ytbd1yxwa2mZYllLmv5q2pcdkEHIQbe_l0zMgUCo8SE2xXhiXA6QyTapqszjZrUFMg0gvlhDwQ_Tn92nzJMJNTWI0a9U8ll2pGwPYKgZgkRa50wCsFWeOj5QoDXASxs6A-gd4VDlCtoBbiWHB34zJEFja-qP04LOMY2neI6LisEAXqB-QsdHkbfUpGCFRFop_APWTZk"/>
+<div class="absolute inset-0 bg-dark-green opacity-80"></div>
+</div>
+<div class="w-full relative px-4 py-16 md:py-20">
+<div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between text-center md:text-left gap-8">
+<div class="md:w-2/3 text-white" data-aos="fade-right">
+<h2 class="text-xl md:text-3xl lg:text-4xl font-bold leading-tight">Contact us today to schedule your waste service and keep your space clean</h2>
+</div>
+<div class="flex-shrink-0">
+    <a href="#contact" class="px-8 py-3 bg-primary text-white font-bold rounded-full hover:bg-white hover:text-primary transition-all">Get in Touch</a>
+</div>
+</div>
+</div>
+</section>
+<section id="team" class="bg-surface-light dark:bg-surface-dark py-12 md:py-24">
+<div class="w-full px-4 max-w-7xl mx-auto">
+<div class="flex flex-col gap-4 text-center mb-12">
+<h1 class="text-[#1E392A] dark:text-white text-2xl md:text-4xl font-bold leading-tight">Meet the Innovators</h1>
+<p class="text-[#555555] dark:text-gray-400 text-sm md:text-base max-w-[720px] mx-auto">The passionate team behind Envotix, dedicated to building a sustainable future for Sri Lanka.</p>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+<div class="animated-element flex flex-col items-center text-center gap-3 rounded-lg border border-[#dbe6de]/80 dark:border-gray-700/80 bg-primary/10 dark:bg-primary/10 p-6">
+<img alt="Thishini" class="w-24 h-24 md:w-28 md:h-28 rounded-full object-cover border-4 border-white" src="thisara.jpg"/>
+<h3 class="font-bold text-lg text-[#1E392A] dark:text-white">Thishini Thisara</h3>
+</div>
+<div class="animated-element flex flex-col items-center text-center gap-3 rounded-lg border border-[#dbe6de]/80 dark:border-gray-700/80 bg-primary/10 dark:bg-primary/10 p-6">
+<img alt="Laknidu" class="w-24 h-24 md:w-28 md:h-28 rounded-full object-cover border-4 border-white" src="laknidu.jpg"/>
+<h3 class="font-bold text-lg text-[#1E392A] dark:text-white">Laknidu Sirimanna</h3>
+</div>
+<div class="animated-element flex flex-col items-center text-center gap-3 rounded-lg border border-[#dbe6de]/80 dark:border-gray-700/80 bg-primary/10 dark:bg-primary/10 p-6">
+<img alt="Sadithma" class="w-24 h-24 md:w-28 md:h-28 rounded-full object-cover border-4 border-white" src="sadithma.png"/>
+<h3 class="font-bold text-lg text-[#1E392A] dark:text-white">Sadithma Perera</h3>
+</div>
+<div class="animated-element flex flex-col items-center text-center gap-3 rounded-lg border border-[#dbe6de]/80 dark:border-gray-700/80 bg-primary/10 dark:bg-primary/10 p-6">
+<img alt="Pasindu" class="w-24 h-24 md:w-28 md:h-28 rounded-full object-cover border-4 border-white" src="pasindu.jpg"/>
+<h3 class="font-bold text-lg text-[#1E392A] dark:text-white">Pasindu Weerasekara</h3>
+</div>
+<div class="animated-element flex flex-col items-center text-center gap-3 rounded-lg border border-[#dbe6de]/80 dark:border-gray-700/80 bg-primary/10 dark:bg-primary/10 p-6">
+<img alt="Manujitha" class="w-24 h-24 md:w-28 md:h-28 rounded-full object-cover border-4 border-white" src="manujitha.jpg"/>
+<h3 class="font-bold text-lg text-[#1E392A] dark:text-white">Manujitha Hasinisi</h3>
+</div>
+<div class="animated-element flex flex-col items-center text-center gap-3 rounded-lg border border-[#dbe6de]/80 dark:border-gray-700/80 bg-primary/10 dark:bg-primary/10 p-6">
+<img alt="Seniru" class="w-24 h-24 md:w-28 md:h-28 rounded-full object-cover border-4 border-white" src="seniru.jpeg"/>
+<h3 class="font-bold text-lg text-[#1E392A] dark:text-white">Seniru Demitha</h3>
+</div>
+</div>
+</div>
+</section>
+
+<section id="contact" class="bg-surface-light dark:bg-surface-dark py-12 md:py-20 px-4">
+<div class="w-full max-w-7xl mx-auto">
+<div class="grid lg:grid-cols-2 gap-8 items-stretch">
+<div class="relative rounded-lg overflow-hidden min-h-[300px] md:min-h-[500px] flex flex-col justify-end p-6 md:p-10 text-white" data-aos="zoom-in">
+<div class="absolute inset-0">
+<img alt="Contact" class="w-full h-full object-cover" src="contact.png"/>
+<div class="absolute inset-0 bg-black/50"></div>
+</div>
+<div class="relative z-10 space-y-2 md:space-y-4">
+<p class="text-base md:text-lg text-primary font-semibold">Turn Trash into Treasure</p>
+<h2 class="text-2xl md:text-4xl lg:text-5xl font-bold">Efficient Waste Disposal Starts With Your Call</h2>
+<p class="text-xs md:text-sm text-gray-200">Incentivizing recycling and building a sustainable community. Every disposal earns you redeemable coins.</p></div>
+</div>
+
+<div class="bg-background-light dark:bg-background-dark p-6 md:p-8 rounded-lg shadow-lg" data-aos="fade-up">
+    <div class="space-y-6">
+        <h3 class="flex items-center gap-3 text-xl md:text-2xl font-semibold text-heading-light dark:text-heading-dark border-b pb-4 border-gray-200 dark:border-gray-700">
+            <span class="material-symbols-outlined text-primary text-2xl md:text-3xl">mail</span>
+            <span>Contact Envotix</span>
+        </h3>
+        <p class="text-text-light dark:text-text-dark text-sm md:text-lg leading-relaxed">
+            We'd love to hear from you. Reach out to us with any inquiries, feedback, or support requests regarding the Envotix system or partnership opportunities. Our team is here to help you.
+        </p>
+        <div class="pt-4 md:pt-6">
+            <h4 class="font-bold text-base md:text-lg text-heading-light dark:text-heading-dark mb-2">Primary Contact:</h4>
+            <a href="mailto:info.envotix@gmail.com" class="text-lg md:text-2xl font-semibold text-primary hover:text-primary/80 transition-colors break-words">
+                info.envotix@gmail.com
+            </a>
+            <p class="text-xs md:text-sm text-gray-500 dark:text-gray-400 mt-4 italic">We aim to respond within 24 business hours.</p>
+        </div>
+    </div>
+</div>
+</div>
+</div>
+</section>
+
+</main>
+<footer class="bg-gray-800 text-gray-300 py-12 px-4 sm:px-6 lg:px-8">
+<div class="max-w-6xl mx-auto">
+<div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8">
+<div class="space-y-4">
+<div class="flex items-center gap-3">
+<img alt="Wastewise logo" class="w-8 h-8 md:w-10 md:h-10" src="logoNoNameBg.png"/>
+<h2 class="text-xl font-bold text-white">Envotix</h2>
+</div>
+<p class="text-xs md:text-sm text-gray-400">Revolutionizing waste management through innovation.</p>
+</div>
+<div>
+<h3 class="text-xs md:text-sm font-semibold uppercase tracking-wider text-gray-100">Quick Links</h3>
+<ul class="mt-4 space-y-2 text-xs md:text-sm">
+<li><a class="hover:text-white" href="#feature">Features</a></li>
+<li><a class="hover:text-white" href="#works">How It Works</a></li>
+<li><a class="hover:text-white" href="#sdg">SDGs</a></li>
+<li><a class="hover:text-white" href="#team">Our Team</a></li>
+<li><a class="hover:text-white" href="#contact">Contact</a></li>
+</ul>
+</div>
+<div>
+<h3 class="text-xs md:text-sm font-semibold uppercase tracking-wider text-gray-100">Legal</h3>
+<ul class="mt-4 space-y-2 text-xs md:text-sm">
+<li><a class="hover:text-white" href="policy.html">Privacy Policy</a></li>
+<li><a class="hover:text-white" href="terms.html">Terms of Service</a></li>
+</ul>
+</div>
+<div>
+<h3 class="text-xs md:text-sm font-semibold uppercase tracking-wider text-gray-100">Contact</h3>
+<ul class="mt-4 space-y-2 text-xs md:text-sm">
+<li class="flex items-start gap-3 italic">
+<span class="material-symbols-outlined text-lg">mail</span>
+<span>info.envotix@gmail.com</span>
+</li>
+</ul>
+</div>
+</div>
+<div class="mt-8 border-t border-gray-700 pt-6 flex flex-col sm:flex-row justify-between items-center gap-4">
+<div class="flex items-center gap-6">
+<a class="text-gray-400 hover:text-white" href="https://www.facebook.com/share/17WUTowryV/"><svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24"><path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"></path></svg></a>
+<a class="text-gray-400 hover:text-white" href="https://www.instagram.com/envo_tix?igsh=Zng4eTBreWt2bXk4"><svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.88 1.44 1.44 0 000-2.88z"></path></svg></a>
+</div>
+</div>
+<div class="h-10 md:h-20 flex items-center justify-center mt-6">
+    <h3 class="text-4xl md:text-9xl font-bold text-white opacity-10">ENVOTIX</h3>
+</div>
+</div>
+</footer>
+</div>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+    AOS.init({
+      duration: 800,
+      once: true,
+      offset: 50, // smaller offset for mobile screens
+    });
+</script>
+</body></html>

@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Envotix Terms of Service</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet"/>
+
+<script>
+    tailwind.config = {
+        darkMode: "class",
+        theme: {
+            extend: {
+                colors: {
+                    primary: "#65b32e",
+                    "background-light": "#ffffff",
+                    "background-dark": "#121212",
+                    "surface-light": "#f8f9fa",
+                    "surface-dark": "#1e1e1e",
+                    "text-light": "#495057",
+                    "text-dark": "#e0e0e0",
+                    "heading-light": "#212529",
+                    "heading-dark": "#ffffff",
+                    "dark-green": "#1e3932",
+                },
+                fontFamily: {
+                    display: ["Poppins", "sans-serif"],
+                },
+                borderRadius: {
+                    DEFAULT: "0.5rem",
+                },
+            },
+        },
+    };
+
+    // Placeholder for date/time functionality (required for the top bar)
+    function displayCurrentDateTime() {
+        const dateElement = document.getElementById('current-date');
+        const timeElement = document.getElementById('current-time');
+        if (dateElement && timeElement) {
+            const now = new Date();
+            const dateOptions = { month: 'short', day: 'numeric', year: 'numeric' };
+            const formattedDate = now.toLocaleDateString(undefined, dateOptions);
+            dateElement.textContent = formattedDate;
+
+            const timeOptions = { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' };
+            const formattedTime = now.toLocaleTimeString(undefined, timeOptions);
+            timeElement.textContent = formattedTime;
+        }
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+        displayCurrentDateTime();
+        setInterval(displayCurrentDateTime, 60000); 
+    });
+</script>
+<style>
+.material-icons {
+font-feature-settings: 'liga'; }
+/* Marquee styles are not needed here, but kept for completeness */
+</style>
+</head>
+<body class="w-full bg-background-light dark:bg-background-dark font-display text-text-light dark:text-text-dark">
+<div class="min-h-screen">
+
+    <div class="bg-dark-green text-white text-sm">
+        <div class="w-full px-4 py-2 flex justify-between items-center">
+            <div class="flex items-center space-x-6">
+                <div class="flex items-center space-x-6"> 
+                    
+                    <div class="flex items-center space-x-2">
+                        <span class="material-icons text-base">calendar_today</span>
+                        <span id="current-date"></span> 
+                    </div>
+
+                    <div class="flex items-center space-x-2">
+                        <span class="material-icons text-base">schedule</span>
+                        <span id="current-time"></span> 
+                    </div>
+
+                    <div class="hidden md:flex items-center space-x-2">
+                        <span class="material-icons text-base">email</span>
+                        <a class="hover:text-primary transition-colors" href="mailto:info.envotix@gmail.com">info.envotix@gmail.com</a>
+                    </div>
+                </div>
+            </div>
+            <div class="flex items-center space-x-3">
+                <a class="hover:text-primary transition-colors" href="https://www.facebook.com/share/17WUTowryV/">
+                <svg aria-hidden="true" class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path clip-rule="evenodd" d="M12 2C6.477 2 2 6.477 2 12c0 4.991 3.449 9.129 8.01 9.877V14.89h-2.399v-2.89h2.399v-2.187c0-2.365 1.417-3.668 3.56-3.668 1.026 0 2.115.183 2.115.183v2.53h-1.25c-1.165 0-1.52.716-1.52 1.47v1.753h2.82l-.45 2.89h-2.37v7.008c4.56-1.02 8.01-4.887 8.01-9.877C22 6.477 17.523 2 12 2Z" fill-rule="evenodd"></path></svg>
+                </a>
+                <a class="hover:text-primary transition-colors" href="https://www.instagram.com/envo_tix?igsh=Zng4eTBreWt2bXk4">
+                <svg aria-hidden="true" class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path clip-rule="evenodd" d="M12 2c2.717 0 3.056.01 4.122.06 1.065.05 1.79.217 2.428.465.66.254 1.216.598 1.772 1.153a4.908 4.908 0 0 1 1.153 1.772c.247.637.415 1.363.465 2.428.047 1.066.06 1.405.06 4.122 0 2.717-.01 3.056-.06 4.122-.05 1.065-.218 1.79-.465 2.428a4.883 4.883 0 0 1-1.153 1.772 4.915 4.915 0 0 1-1.772 1.153c-.637.247-1.363.415-2.428.465-1.066.047-1.405.06-4.122.06-2.717 0-3.056-.01-4.122-.06-1.065-.05-1.79-.218-2.428-.465a4.89 4.89 0 0 1-1.772-1.153 4.904 4.904 0 0 1-1.153-1.772c-.248-.637-.415-1.363-.465-2.428C2.013 15.056 2 14.717 2 12c0-2.717.01-3.056.06-4.122.05-1.066.217-1.79.465-2.428a4.88 4.88 0 0 1 1.153-1.772A4.897 4.897 0 0 1 5.45 2.525c.638-.248 1.362-.415 2.428-.465C8.944 2.013 9.283 2 12 2Zm0 2.16c-2.67 0-2.987.01-4.043.058-1.002.045-1.505.2-1.897.37-.428.18-.74.39-1.065.715-.325.325-.535.637-.715 1.065-.17.392-.325.895-.37 1.897-.048 1.056-.058 1.373-.058 4.043 0 2.67.01 2.987.058 4.043.045 1.002.2 1.505.37 1.897.18.428.39.74.715 1.065.325.325.637.535 1.065.715.392.17.895.325 1.897.37 1.056.048 1.373.058 4.043.058 2.67 0 2.987-.01 4.043-.058 1.002-.045 1.505-.2 1.897-.37.428-.18.74-.39 1.065-.715.325-.325-.535-.637-.715 1.065.17-.392.325-.895.37-1.897.048-1.056.058-1.373-.058-4.043 0-2.67-.01-2.987-.058-4.043-.045-1.002-.2-1.505-.37-1.897-.18-.428-.39-.74-.715-1.065-.325-.325-.637-.535-1.065-.715-.392-.17-.895-.325-1.897-.37C14.987 4.17 14.67 4.16 12 4.16ZM12 8.882a3.118 3.118 0 1 0 0 6.236 3.118 3.118 0 0 0 0-6.236Zm0 8.397a5.28 5.28 0 1 1 0-10.559 5.28 5.28 0 0 1 0 10.56Zm6.406-11.845a1.248 1.248 0 1 0 0-2.495 1.248 1.248 0 0 0 0 2.495Z" fill-rule="evenodd"></path></svg>
+                </a>
+            </div>
+        </div>
+    </div>
+    
+    <header class="bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-sm sticky top-0 z-50 shadow-sm">
+        <div class="w-full px-4 py-4 flex justify-center items-center">
+            <a class="flex items-center space-x-2" href="#">
+                <img alt="Wastewise recycle logo" class="w-10 h-10" src="logoNoNameBg.png"/>
+                <span class="text-2xl font-bold text-heading-light dark:text-heading-dark">ENVOTIX</span>
+            </a>
+            <nav class="hidden lg:flex items-center space-x-8 flex-1 justify-center">
+                <a class="text-heading-light dark:text-heading-dark font-medium hover:text-primary transition-colors" href="#">Home</a>
+                <a class="text-text-light dark:text-text-dark hover:text-primary transition-colors" href="index.html#feature">Features</a>
+                <a class="text-text-light dark:text-text-dark hover:text-primary transition-colors" href="index.html#works">How it works</a>
+                <a class="text-text-light dark:text-text-dark hover:text-primary transition-colors" href="index.html#sdg">SDG's</a>
+                <a class="text-text-light dark:text-text-dark hover:text-primary transition-colors" href="index.html#team">Our Team</a>
+                <a class="text-text-light dark:text-text-dark hover:text-primary transition-colors" href="index.html#contact">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section id="tos-section" class="py-20 bg-background-light dark:bg-background-dark">
+            <div class="w-full px-4 max-w-4xl mx-auto">
+
+                <h1 class="text-4xl md:text-5xl font-bold text-heading-light dark:text-heading-dark text-center mb-12">
+                    Terms of Service
+                </h1>
+
+                <div class="space-y-4 mb-10">
+                    <h2 class="text-3xl font-bold text-heading-light dark:text-heading-dark">
+                        1. System Introduction & Usage
+                    </h2>
+                    <p class="text-text-light dark:text-text-dark max-w-4xl">
+                        Envotix is a smart waste-management system designed for educational and experimental use. By using the web app, mobile app, or connected smart bins, users agree to the guidelines described in this document.
+                    </p>
+                </div>
+
+                <div class="space-y-4 mb-10">
+                    <h2 class="text-3xl font-bold text-heading-light dark:text-heading-dark">
+                        2. User Responsibilities
+                    </h2>
+                    <ul class="list-disc list-inside space-y-2 text-text-light dark:text-text-dark pl-4">
+                        <li>Users must provide accurate information when creating an account.</li>
+                        <li>Users should use the QR code and reward features only for legitimate waste disposal.</li>
+                        <li>Users must not attempt to tamper with bins, sensors, or the system’s software.</li>
+                        <li>Users must not access the system in an unauthorized manner.</li>
+                        <li>Users must not attempt to disrupt IoT devices, servers, or databases.</li>
+                        <li>Users must not misuse the reward system.</li>
+                    </ul>
+                </div>
+
+                <div class="space-y-4 mb-10">
+                    <h2 class="text-3xl font-bold text-heading-light dark:text-heading-dark">
+                        3. System Limitations
+                    </h2>
+                    <p class="text-text-light dark:text-text-dark max-w-4xl">
+                        Envotix provides waste-level monitoring, automated segregation, QR-based reward collection, and dashboard analytics. However, Envotix is a prototype system.
+                    </p>
+                    <ul class="list-disc list-inside space-y-2 text-text-light dark:text-text-dark pl-4">
+                        <li>The system aims to give correct and up-to-date information but may show delays due to sensor or network limitations.</li>
+                        <li>All features—including machine learning predictions, sensor readings, and notifications—operate on a best-effort basis.</li>
+                    </ul>
+                </div>
+
+                <div class="space-y-4 mb-10">
+                    <h2 class="text-3xl font-bold text-heading-light dark:text-heading-dark">
+                        4. Changes to the Service
+                    </h2>
+                    <p class="text-text-light dark:text-text-dark max-w-4xl">
+                        Features may be updated, added, or removed as the system improves.
+                    </p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer id="footer" class="bg-gray-800 text-gray-300 py-12 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-6xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div class="space-y-4">
+                    <div class="flex items-center gap-3">
+<img alt="Wastewise recycle logo" class="w-10 h-10" src="logoNoNameBg.png"/>
+                        <h2 class="text-xl font-bold text-white">Envotix</h2>
+                    </div>
+                    <p class="text-sm text-gray-400">Revolutionizing waste management through innovation.</p>
+                </div>
+                <div>
+                    <h3 class="text-sm font-semibold uppercase tracking-wider text-gray-400">Quick Links</h3>
+                    <ul class="mt-4 space-y-2">
+                        <li><a class="text-sm hover:text-white" href="index.html#feature">Features</a></li>
+                        <li><a class="text-sm hover:text-white" href="index.html#works">How It Works</a></li>
+                        <li><a class="text-sm hover:text-white" href="index.html#sdg">SDGs</a></li>
+                        <li><a class="text-sm hover:text-white" href="index.html#team">Our Team</a></li>
+                        <li><a class="text-sm hover:text-white" href="index.html#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-sm font-semibold uppercase tracking-wider text-gray-400">Legal</h3>
+                    <ul class="mt-4 space-y-2">
+                        <li><a class="text-sm hover:text-white" href="policy.html">Privacy Policy</a></li>
+                        <li><a class="text-sm hover:text-white" href="terms.html">Terms of Service</a></li> 
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-sm font-semibold uppercase tracking-wider text-gray-400">Contact</h3>
+                    <ul class="mt-4 space-y-2 text-sm">
+                        <li class="flex items-start gap-3">
+                            <span class="material-symbols-outlined text-lg mt-0.5">mail</span>
+                            <span>info.envotix@gmail.com</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="mt-8 border-t border-gray-700 pt-6 flex flex-col sm:flex-row justify-between items-center">
+                <div class="flex items-center gap-4 mt-4 sm:mt-0">
+                    <a class="text-gray-400 hover:text-white" data-alt="Facebook icon" href="https://www.facebook.com/share/17WUTowryV/"><svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"></path></svg></a>
+                    <a class="text-gray-400 hover:text-white" data-alt="Instagram icon" href="https://www.instagram.com/envo_tix?igsh=Zng4eTBreWt2bXk4"><svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.88 1.44 1.44 0 000-2.88z"></path></svg></a>
+                </div>
+            </div>
+            <div class="h-20 flex items-center justify-center mt-6">
+                <h3 class="text-9xl font-bold text-white opacity-30">ENVOTIX</h3>
+            </div>
+        </div>
+    </footer>
+</div>
+</body>
+</html>
